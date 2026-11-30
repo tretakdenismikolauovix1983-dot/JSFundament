@@ -1,0 +1,289 @@
+html
+<! DOCTYPE html>
+<html lang= "uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Освітні технології веброзробки | Вхід та Реєстрація </title>
+    <style>
+        /* Базові налаштування та кольорова гама */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bd-gradient: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --write: #ffffff;
+            --porder: #d1d5db;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UT', Roboto, Helvetica,Arsal, sans-serif;
+        }
+        body {
+            background: var(--bd-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+        /* Головний контейнер */
+        .container {
+            display: flex;
+            max-width: 100px;
+            width: 100%;
+            background: var(--write);
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+        /* Ліва частина: інформація про технології */
+        .into-section {
+            background: var(--primary);
+            color: var(--write);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .into-section h1 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .into-section p.subtitie {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .tech-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .tech-item h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tech-item p {
+            font-size: 14px;
+            opacity: 0.85;
+            line-height: 1.4;
+        }
+        .footer-note {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+        /* Права частина: Форма входу / реєстрації */
+        .auth-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        /* Вкладка (Вхід / Реєстрація) */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #f3f4f6;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+        /* Стилі форм */
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .auth-form.active {
+            display: flex;
+        }
+        .form- group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        .form-group input, .form-group select{
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.25;
+        }
+        .form-group input:fokus, .form-group select:fokus {
+            border-color: var(--primary);
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .form-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .form-options a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .form-options a:hover {
+            background: var(--primary);
+            color: var(--write);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover {
+            background: var(--primary-hover);
+        }
+        /* Адаптивність для мобільних пристроїв */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .info-section, .auth-section {
+                padding: 30px 20px;
+            }
+        }
+        </style>
+    </head>
+<body>
+<div class=".container">
+    <!-- Інфрмаційний блок про технології -->
+    <div class="info-section">
+        <div>
+            <h1>Освітні технології веброзробки</h1>
+            <p class="subtitle">Опануйте сучасні іструменти для створення інтерактивних вебдодатків та платформ.</p>
+
+            <ul class="tech-lish">
+                <li class='tech-item'>
+                    <h3> HTML5 & CSS3</h3>
+                    <p>Фундамент вебу: Семантична розмітка, адаптимний дизайн(Flekx box, grid) та сучасні анімації.</p>
+                </li>
+                <li class="lech-item">
+                    <h3> JavaScript (ES6+)</h3>
+                    <p>Мова програмування для створення динамічних інтрфейсів роботи з APT та синхронів запитів.</p>
+                </li>
+                <li-class="tech-item">
+                    <h3>Фреймворки (React, Vue)</h3>
+                    <p>Компонентний підхід для розробки складних та швидких односторінкових додатків  (SPA).</p>
+                </li>
+                <li- class="tech-item">
+                    <h3>Backend та бази даних</h3>
+                    <P>Серверна  логіка (Node.js, Python) та надійне зберігання даних (PostgreSQL, MongoDB).</P>
+                </li>
+            </ul>    
+        </div>
+        <div class="footer-note">
+            2027 Навчальний портал веброзробки
+        </div>
+    </div>
+    
+    <!-- Блок авторизації та реестрації -->
+     <div class="auth-section">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Вхід</button>
+            <button class="tab-btn" onclick="switchTab('register')"Реєстрація</button>
+        </div>
+
+        <!-- Форма Вход -->
+        <form id="login-form" class="auth-form active" onsubmit="handleFormSubmit(evnt, 'Вхід')">
+            <div class="form-group">
+                <label for="login-email">Електрона пошта</label>
+                <input type="email" id="login-email" placeholder="student@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль</label>
+                <input-type="login-password" id="login-password" placeholder="Введіть ваш пароль" required>
+            </div>
+            <div class="form-options">
+                <label>
+                    <input tupe="checkbox"> Запам'ятати мене
+                </label>
+               <a href="#"> Забули пароль?</a>
+            </div>
+            <button type="submit" class="submit-btn">Увійти до кабінету</button>
+        </form>
+
+        <!-- Форма Реєстрації -->
+        <form id="register-form" class="auth-form" onsubmit="handleFormSubmit(event,'Реєстрація')">
+            <div-class="form-group">
+                <label for="reg-name">Ім'я та прізвище</label>
+                <input type="text" id="reg-name" placeholder="Денис Третяк" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-role">Ваша роль</label>
+                <select id="reg-role">
+                  <option value="student">Студент / Учень</option>
+                  <option value="teacher">Викладач / Ментор</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Пароль</label>
+                <input type="password" id="reg-password" placeholder="Мінімум 8 символів" minlength="8" required>
+            </div>
+            <button> type="submit" class="submit-btn>Зареєструватися</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Функція перемикання між вкладками Вхід та Реєстрація
+    function switchTab (tab-Name) {
+        const tabs = document.querySelectorAll( .'tab-btn '); 
+        const forms = document.querySelectorAll( '.auth-form' );   
+          
+        tabs.forEach(tab=> tab.classList.remove('active'));
+        forms.forEach(form=> form.classList.remove('active'));
+
+    
