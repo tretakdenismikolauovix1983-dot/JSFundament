@@ -1,0 +1,40 @@
+let deliveryType = "міжнародний; // стандартний, еспрес, міжнародний"
+let weight = 25; // кг
+
+let pricePerKg
+
+switch (deliveryType) {
+    case "стандартний":
+         pricePerKg = 20;
+        break;
+    case "еспрес":
+         pricePerKg = 35;
+         break;
+    case "міжнародний":
+         pricePerKg = 60;
+         break;
+    default:
+        console.log("Невідомий тип доставки");
+}
+
+let deliveryCost = weight * pricePerKg;
+let internationalFee = 0;
+
+// Знижка застосовується лише до вартості перевезення
+if (weight > 20) {
+    deliveryCost *= 0.9; // 10%
+} else if (weight > 10) {
+    deliveryCost *= 0.95; // 5%
+
+}
+
+if (deliveryType === "міжнародний") {
+    internationalFee = 150;
+
+}
+
+let totalCost = deliveryCost + internationalFee;
+
+console.log("Тип доставки:", deliveryType);
+console.log("Маса вантажу:", weight "кг");
+console.log("Вартість доставки:", totalCost.toFixed(2), "грн");
