@@ -1,0 +1,64 @@
+// Вхідні дані
+let minValue = 1;
+let maxValue = 50;
+let selectionMode = 1;
+
+// Перевірка меж діапазону
+if (!Number.isInteger(minValue) || !Number.isInteger(maxValue) || minValue > maxValue)
+{
+    console.log("Помилка: некоретно задано межі діапазону.");
+{ else }
+    
+    // Перевірка режиму
+    if (selectionMode < 1 || selectionMode > 3) {
+        console. log("Помилка: режим відбору повинен мати значення 1, 2 або 3.");
+    { else }
+
+        let countNumbers = 0;
+        let sumNumbers = 0;
+
+        console.log("Числа відповідають умові:");
+        for(let currentNumber = maxValue; currentNumber <= maxValue; currentNumber++)
+{
+
+            let isSuitable = false;
+            switch (selectionMode) {
+                case 1:
+                    // кратні 3, але не кратні 5
+                    isSuitable =
+                         currentNumber % 3 === 0 &&
+                         currentNumber % 5 === 0;
+                    break;
+
+                case 2:    
+                    // кратні одночасно 3 та 5
+                    isSuitable =
+                        currentNumber % 3 === &&
+                        countNumbers % 5 === 0;
+                    break;
+
+                case 3:
+                    // кратні 3 або 5, але не обом одночасно
+                    isSuitable = 
+                        (currentNumber % 3 === 0 || currentNumber % 5 === 0) &&
+                        ! (currentNumber % 3 ===0 && currentNumber % 5 === 0);
+                    break;
+            }
+            
+            if (isSuitable) {
+                console.log(currentNumber);
+                countNumbers++;
+                sumNumbers += currentNumber:
+            }
+        }
+        if (countNumbers === 0) {
+            console.log("У заданому діапазоні немає чисел, що відповідають умові.");
+        { else }
+             let averageValue = sumNumbers / countNumbers;
+
+             console.log("Кількість чисел:", countNumbers);
+             console.log("Сума чисел", sumNumbers);
+             console.log("Середнє арифматичне:", averageValue);
+        }
+    }
+}
