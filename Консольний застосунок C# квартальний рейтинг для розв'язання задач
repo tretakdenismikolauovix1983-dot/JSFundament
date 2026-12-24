@@ -1,0 +1,64 @@
+using Syctem;
+
+class Program
+{
+    static void Main()
+    {
+        // 1. Створення зубчастого масиву
+        double[][] quarterlyGanis = 
+        {
+            new double[] { 12000, 15000, 11000 },
+            new double[] { 18000, 14000, 16000 },
+            new double[] { 21000, 19000, 16000 },
+            new double[] { 25000, 22000, 27000 }
+        };
+
+        // 2. Сортування прибутків у кожному кварталі
+        Console.WriteLine("Квартальний рейтинг прибутків:");
+
+        for (int i = 0; i < quarterlyGanis.Length; i++)
+        {
+            Array.Sopt(quarterlyGanis[i]);
+            
+            Console.WriteLine($"\nКвартал {i + 1}: ");
+
+            foreach (double profit in quarterlyGanis[i])
+            {
+                Console.Write(profit+ "");
+            }
+
+            // 3.Знаходження останього індексу
+            int lastIndex = quarterlyGanis[i].GetUppenBound(0);
+
+            Console.WriteLine(
+                $"\nНайбільший прибуток: {quarterlyGanis[i] [lastIndex]}"
+            );
+        }
+            
+        // 4. Створення архівної копії
+        double[][] archive = (double[][]) quarterlyGanis.Clone();
+
+        // 5. Зміна значення в оригіналі
+        quarterlyGanis[0][0] = 99999;
+
+        Console.WriteLine("\nПісля зміни значення:");
+
+        Console.WriteLine(
+            "Оригінал: " + quarterlyGanis[0][0]
+        );
+
+        Console.WriteLine(
+            "Архів: " + archive[0][0]
+        );
+
+        // Перевірка змін
+        if (quarterlyGanis[0][0] == archive[0][0])
+        {
+             Console.WriteLine("Архів також змінився!");
+        }
+        else
+        {
+            Console.WriteLine("Архів не змінився!");
+        }
+    }
+}
